@@ -1,0 +1,30 @@
+SENIOR PYTHON DEVELOPER — 15-MINUTE DEBUGGING TASK
+
+SupportDesk: Diagnose and Fix Live Ticket Updates
+
+Time limit: 15 minutes. Think aloud as you investigate. Prioritize finding the root cause, making a focused fix, and verifying the result over unrelated refactoring.
+
+FEATURE CONTEXT
+
+SupportDesk provides a ticket dashboard and sends ticket-change events over WebSockets when a ticket is created or its status changes. The intended behavior is that every open dashboard stays in sync with ticket changes made elsewhere, without requiring a manual page refresh.
+
+TASK
+
+Investigate the live-update behavior and fix any defect that prevents the dashboard from staying consistently synchronized. Keep the existing project structure and API behavior intact.
+
+EXPECTED BEHAVIOR
+
+1. When a ticket is created or its status changes, all currently connected dashboards receive the corresponding live update.
+2. The receiving dashboard refreshes its ticket list while preserving the currently selected filters and pagination behavior.
+3. A disconnected dashboard should not prevent other connected dashboards from receiving later events.
+4. Add a focused automated regression test for the defect you identify.
+5. Keep event delivery and connection handling readable and safe; avoid swallowing unrelated errors or changing unrelated endpoints.
+
+WHAT TO SHOW
+
+- Explain how you reproduced the issue and narrowed down its cause.
+- Make the smallest appropriate fix.
+- Run the relevant tests and/or demonstrate the behavior using multiple open dashboard sessions.
+- Explain any remaining edge cases you would address with more time.
+
+The existing filters, pagination, create-ticket flow, and status-update API are not the primary task. Avoid spending the time reimplementing them unless your fix requires a small related change.

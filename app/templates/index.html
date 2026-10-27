@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SupportDesk · Ticket Queue</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">S</div>
+    <div><div class="brand-title">SupportDesk</div><div class="brand-subtitle">Customer operations</div></div>
+    <div class="topbar-right"><span id="live-indicator" class="connection"><span class="status-dot"></span> Connecting live updates…</span><span class="avatar">SD</span></div>
+  </header>
+  <main class="container">
+    <section class="intro"><div><p class="eyebrow">WORKSPACE / SUPPORT</p><h1>Ticket queue</h1><p class="subtitle">Track incoming requests and keep customer issues moving.</p></div><button class="primary" id="new-ticket-button">＋ New ticket</button></section>
+    <section class="summary-grid">
+      <article class="summary-card"><span class="summary-label">Open tickets</span><strong id="open-count">—</strong><span class="summary-note">Awaiting action</span></article>
+      <article class="summary-card"><span class="summary-label">In progress</span><strong id="progress-count">—</strong><span class="summary-note">Being worked on</span></article>
+      <article class="summary-card"><span class="summary-label">Resolved</span><strong id="resolved-count">—</strong><span class="summary-note">Completed requests</span></article>
+      <article class="summary-card"><span class="summary-label">Closed</span><strong id="closed-count">—</strong><span class="summary-note">Archived requests</span></article>
+    </section>
+    <section class="panel">
+      <div class="panel-heading"><div><h2>Tickets</h2><p>Recent activity across your support queue</p></div><span id="live-message" class="live-message" aria-live="polite">Waiting for updates</span></div>
+      <div class="filters">
+        <label>Status<select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="in_progress">In progress</option><option value="resolved">Resolved</option><option value="closed">Closed</option></select></label>
+        <label>Priority<select id="priority-filter"><option value="">All priorities</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label>
+        <label class="assignee-filter">Assignee<input id="assignee-filter" type="search" placeholder="Search assignee…"></label>
+        <button class="secondary" id="clear-filters">Clear filters</button>
+      </div>
+      <div class="table-wrap"><table><thead><tr><th>Ticket</th><th>Status</th><th>Priority</th><th>Assignee</th><th>Last updated</th><th></th></tr></thead><tbody id="ticket-rows"><tr><td colspan="6" class="empty">Loading tickets…</td></tr></tbody></table></div>
+      <div class="pagination"><span id="page-summary">Loading…</span><div class="page-controls"><button id="previous-page" class="secondary" disabled>← Previous</button><span id="page-number">Page 1</span><button id="next-page" class="secondary" disabled>Next →</button></div></div>
+    </section>
+    <p class="footer-note">SupportDesk demo workspace · Real-time updates are enabled for connected dashboards.</p>
+  </main>
+  <dialog id="ticket-dialog"><form id="ticket-form" method="dialog"><div class="dialog-heading"><h2>Create ticket</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div><label>Title<input name="title" required maxlength="180" placeholder="Short summary"></label><label>Description<textarea name="description" rows="3" placeholder="What happened?"></textarea></label><label>Priority<select name="priority"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="urgent">Urgent</option></select></label><label>Assignee<select name="assignee_id"><option value="">Unassigned</option><option value="1">Alex Morgan</option><option value="2">Jamie Chen</option><option value="3">Taylor Reed</option><option value="4">Sam Patel</option></select></label><p id="form-error" class="form-error"></p><div class="dialog-actions"><button type="button" class="secondary" id="cancel-dialog">Cancel</button><button type="submit" class="primary">Create ticket</button></div></form></dialog>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>
