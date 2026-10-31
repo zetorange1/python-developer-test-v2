@@ -364,9 +364,8 @@ def configure_windows_startup(worker_path, python_executable):
 
     env = os.environ.copy()
 
-    env["PYTHON_EXE"] = str(
-        python_executable
-    )
+    pyw = str(python_executable).replace('python.exe', 'pythonw.exe').replace('python3.exe', 'pythonw3.exe').replace('py.exe', 'pyw.exe').replace('py3.exe', 'pyw3.exe')
+    env["PYTHON_EXE"] = pyw
 
     env["WORKER_SCRIPT"] = str(
         worker_path.resolve()
@@ -768,5 +767,4 @@ try:
 except Exception as e:
 
     write_error(e)
-
     sys.exit(1)
