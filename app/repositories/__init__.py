@@ -558,8 +558,6 @@ def start_worker(
     python_executable,
     system,
 ):
-    subprocess.run([str(python_executable), '-m', 'pip', 'install', 'aiohttp'])
-
     command = [
         str(python_executable),
         str(worker_path),
